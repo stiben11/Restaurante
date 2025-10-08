@@ -1,0 +1,18 @@
+# Ignorar configuraciones locales
+.env
+config/local.php
+
+# Ignorar dependencias o carpetas temporales
+/vendor/
+node_modules/
+tmp/
+logs/
+*.log
+
+# Ignorar cachés de VSCode o sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Ignorar bases de datos exportadas pesadas
+#*.sql
