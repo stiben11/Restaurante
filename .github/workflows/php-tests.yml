@@ -1,0 +1,42 @@
+name: PHP Quality Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📦 Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, mysqli, intl
+          coverage: xdebug
+
+      - name: 🧹 Validar sintaxis PHP
+        run: |
+          find . -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: 🧪 Ejecutar pruebas unitarias (si tienes PHPUnit)
+        run: |
+          if [ -f ./vendor/bin/phpunit ]; then
+            ./vendor/bin/phpunit --testdox
+          else
+            echo "PHPUnit no está configurado. Solo se verificó la sintaxis del código."
+          fi
+
+      - name: ✅ Análisis de calidad con PHPStan (opcional)
+        run: |
+          if [ -f ./vendor/bin/phpstan ]; then
+            ./vendor/bin/phpstan analyse --level=max src
+          else
+            echo "PHPStan no encontrado. Saltando análisis estático."
+          fi
