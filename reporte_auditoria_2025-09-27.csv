@@ -1,0 +1,6 @@
+ID,Nombre,Usuario,Rol,Estado
+1,Admin,admin,admin,1
+12,"Laura Gómez",laura,mesero,1
+13,"Pedro Ruiz",pedro,mesero,1
+14,"Ana Torres",ana,chef,1
+15,"Juan Pérez",juan,cajero,1
